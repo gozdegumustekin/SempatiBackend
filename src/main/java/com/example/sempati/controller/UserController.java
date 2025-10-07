@@ -29,7 +29,7 @@ public class UserController {
         return userService.loginUser(loginRequest.getEmail(), loginRequest.getPassword());
     }
 
-    // Giriş için ayrı bir sınıf: sadece phone & password alıyoruz
+    // Giriş için ayrı bir sınıf: sadece mail & password alıyoruz
     public static class LoginRequest {
         private String email;
         private String password;
