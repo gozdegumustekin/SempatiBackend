@@ -26,20 +26,20 @@ public class UserController {
     // GİRİŞ İSTEĞİ
     @PostMapping("/login")
     public User loginUser(@RequestBody LoginRequest loginRequest) {
-        return userService.loginUser(loginRequest.getPhone(), loginRequest.getPassword());
+        return userService.loginUser(loginRequest.getEmail(), loginRequest.getPassword());
     }
 
     // Giriş için ayrı bir sınıf: sadece phone & password alıyoruz
     public static class LoginRequest {
-        private String phone;
+        private String email;
         private String password;
 
-        public String getPhone() {
-            return phone;
+        public String getEmail() {
+            return email;
         }
 
-        public void setPhone(String phone) {
-            this.phone = phone;
+        public void setEmail(String email) {
+            this.email = email;
         }
 
         public String getPassword() {

@@ -21,8 +21,8 @@ public class UserService {
     // Kullanıcı kaydı
     public User registerUser(User user) {
         // Aynı telefon numarasıyla daha önce kayıt yapılmış mı?
-        if (userRepository.findByPhone(user.getPhone()).isPresent()) {
-            throw new RuntimeException("Bu telefon numarasıyla zaten bir kullanıcı var.");
+        if (userRepository.findByEmail(user.getEmail()).isPresent()) {
+            throw new RuntimeException("Bu mail adresine sahip bir kullanıcı var.");
         }
 
         // (Gelişmiş projelerde burada şifre hashing yapılmalı)
@@ -30,11 +30,11 @@ public class UserService {
     }
 
     // Kullanıcı girişi
-    public User loginUser(String phone, String password) {
-        Optional<User> userOpt = userRepository.findByPhone(phone);
+    public User loginUser(String email, String password) {
+        Optional<User> userOpt = userRepository.findByEmail(email);
 
         if (userOpt.isEmpty()) {
-            throw new RuntimeException("Telefon numarası bulunamadı.");
+            throw new RuntimeException("Mail adresi bulunamadı.");
         }
 
         User user = userOpt.get();

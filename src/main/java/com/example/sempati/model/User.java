@@ -1,6 +1,8 @@
 package com.example.sempati.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Email;
 
 @Entity
 @Table(name = "users")
@@ -10,16 +12,25 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "first_name", nullable = false)
-    private String firstName;
+    @NotBlank(message = "Name cannot be blank")
+    @Column(name = "name", nullable = false)
+    private String name;
 
-    @Column(name = "last_name", nullable = false)
-    private String lastName;
+    @NotBlank(message = "Surname cannot be blank")
+    @Column(name = "surname", nullable = false)
+    private String surname;
 
-    @Column(name = "phone",unique = true, nullable = false)
+    @Email(message = "Email should be valid")
+    @NotBlank(message = "Email cannot be blank")
+    @Column(name = "email", unique = true, nullable = false)
+    private String email;
+
+    @NotBlank(message = "Phone cannot be blank")
+    @Column(name = "phone", unique = true, nullable = false)
     private String phone;
 
-    @Column(name="password",nullable = false)
+    @NotBlank(message = "Password cannot be blank")
+    @Column(name = "password", nullable = false)
     private String password;
 
     // Boş constructor (Spring için gerekir)
@@ -27,9 +38,10 @@ public class User {
     }
 
     // Parametreli constructor
-    public User(String firstName, String lastName, String phone, String password) {
-        this.firstName = firstName;
-        this.lastName = lastName;
+    public User(String name, String surname,String email, String phone, String password) {
+        this.name = name;
+        this.surname = surname;
+        this.email = email;
         this.phone = phone;
         this.password = password;
     }
@@ -43,20 +55,28 @@ public class User {
         this.id = id;
     }
 
-    public String getFirstName() {
-        return firstName;
+    public String getName() {
+        return name;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public String getLastName() {
-        return lastName;
+    public String getSurname() {
+        return surname;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setSurname(String surname) {
+        this.surname = surname;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getPhone() {
