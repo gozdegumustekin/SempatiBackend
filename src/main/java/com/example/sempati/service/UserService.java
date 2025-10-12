@@ -1,48 +1,65 @@
 package com.example.sempati.service;
 
+import com.example.sempati.dto.UserResponseDTO;
 import com.example.sempati.model.User;
-import com.example.sempati.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 
-import java.util.Optional;
+import java.util.List;
 
-@Service
-public class UserService {
+public interface UserService {
 
-    private final UserRepository userRepository;
+    /**
+     * Yeni kullanıcı kaydı oluşturur
+     *
+     * @param user Kayıt olacak kullanıcı bilgileri
+     * @return Kayıt olan kullanıcının DTO'su
+     */
+    UserResponseDTO registerUser(User user);
 
-    // Constructor injection (tavsiye edilen yöntem)
-    @Autowired
-    public UserService(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+    /**
+     * Email ve şifre ile kullanıcı girişi yapar
+     *
+     * @param email    Kullanıcı email'i
+     * @param password Kullanıcı şifresi
+     * @return Giriş yapan kullanıcı bilgileri
+     */
+    User loginUser(String email, String password);
 
-    // Kullanıcı kaydı
-    public User registerUser(User user) {
-        // Aynı telefon numarasıyla daha önce kayıt yapılmış mı?
-        if (userRepository.findByEmail(user.getEmail()).isPresent()) {
-            throw new RuntimeException("Bu mail adresine sahip bir kullanıcı var.");
-        }
+    /**
+     * Email ile kullanıcı bulur
+     *
+     * @param email Kullanıcı email'i
+     * @return Bulunan kullanıcı
+     */
+    User findByEmail(String email);
 
-        // (Gelişmiş projelerde burada şifre hashing yapılmalı)
-        return userRepository.save(user);
-    }
+    /**
+     * ID ile kullanıcı bulur
+     *
+     * @param id Kullanıcı ID'si
+     * @return Bulunan kullanıcı
+     */
+    User findById(Long id);
 
-    // Kullanıcı girişi
-    public User loginUser(String email, String password) {
-        Optional<User> userOpt = userRepository.findByEmail(email);
+    /**
+     * Tüm kullanıcıları getirir
+     *
+     * @return Tüm kullanıcıların DTO listesi
+     */
+    List<UserResponseDTO> getAllUsers();
 
-        if (userOpt.isEmpty()) {
-            throw new RuntimeException("Mail adresi bulunamadı.");
-        }
+    /**
+     * Kullanıcı bilgilerini günceller
+     *
+     * @param id   Güncellenecek kullanıcı ID'si
+     * @param user Yeni kullanıcı bilgileri
+     * @return Güncellenen kullanıcının DTO'su
+     */
+    UserResponseDTO updateUser(Long id, User user);
 
-        User user = userOpt.get();
-
-        if (!user.getPassword().equals(password)) {
-            throw new RuntimeException("Şifre yanlış.");
-        }
-
-        return user;
-    }
+    /**
+     * Kullanıcıyı siler
+     *
+     * @param id Silinecek kullanıcı ID'si
+     */
+    void deleteUser(Long id);
 }
