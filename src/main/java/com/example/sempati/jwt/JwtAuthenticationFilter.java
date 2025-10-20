@@ -5,6 +5,7 @@ import com.example.sempati.exception.BaseException;
 import com.example.sempati.exception.ErrorMessage;
 import io.jsonwebtoken.ExpiredJwtException;
 import jakarta.servlet.FilterChain;
+import org.springframework.lang.NonNull;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -24,19 +25,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Autowired
     private JwtService jwtService;
 
-
     @Autowired
     private UserDetailsService userDetailsService;
 
-
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+    protected void doFilterInternal(
+            @NonNull HttpServletRequest request,
+            @NonNull HttpServletResponse response,
+            @NonNull FilterChain filterChain)
             throws ServletException, IOException {
 
         String header;
         String token;
         String username;
-
 
         header = request.getHeader("Authorization");
 
@@ -51,8 +52,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);
                 if (userDetails != null && jwtService.isTokenValid(token)) {
-                    UsernamePasswordAuthenticationToken authenticationToken =
-                            new UsernamePasswordAuthenticationToken(username, null, userDetails.getAuthorities());
+                    UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(
+                            username, null, userDetails.getAuthorities());
 
                     authenticationToken.setDetails(userDetails);
 
@@ -66,7 +67,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throw new BaseException(new ErrorMessage(StatusCodeEnum.NOT_FOUND, ex.getMessage()));
         }
         filterChain.doFilter(request, response);
-
 
     }
 }
