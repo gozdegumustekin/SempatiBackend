@@ -1,8 +1,19 @@
 package com.example.sempati.service;
 
+import com.example.sempati.dto.UserRegisterRequestDTO;
+import com.example.sempati.dto.UserResponseDTO;
+
 import java.util.Map;
 
 public interface AuthService {
+
+    /**
+     * Yeni kullanıcı kaydı oluşturur (DTO ile)
+     *
+     * @param request Kullanıcı kayıt DTO'su
+     * @return Kayıt olan kullanıcının DTO'su
+     */
+    UserResponseDTO register(UserRegisterRequestDTO request);
 
     /**
      * Kullanıcı girişi yapar ve token oluşturur

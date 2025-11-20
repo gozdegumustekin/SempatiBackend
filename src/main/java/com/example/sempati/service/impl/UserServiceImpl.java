@@ -1,5 +1,6 @@
 package com.example.sempati.service.impl;
 
+import com.example.sempati.dto.UserRegisterRequestDTO;
 import com.example.sempati.dto.UserResponseDTO;
 import com.example.sempati.enums.StatusCodeEnum;
 import com.example.sempati.exception.*;
@@ -29,19 +30,29 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserResponseDTO registerUser(User user) {
-        if (userRepository.findByEmail(user.getEmail()).isPresent()) {
+    public UserResponseDTO registerUser(UserRegisterRequestDTO request) {
+        // Email kontrolü
+        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
             throw new UserAlreadyExistsException("Bu mail adresine sahip bir kullanıcı zaten var.");
         }
 
-        if (userRepository.findByPhone(user.getPhone()).isPresent()) {
+        // Telefon kontrolü
+        if (userRepository.findByPhone(request.getPhone()).isPresent()) {
             throw new UserAlreadyExistsException("Bu telefon numarasına sahip bir kullanıcı zaten var.");
         }
 
-        // Şifreyi hashle
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        // DTO'dan User entity'sine dönüşüm
+        User user = new User();
+        user.setName(request.getName());
+        user.setSurname(request.getSurname());
+        user.setEmail(request.getEmail());
+        user.setPhone(request.getPhone());
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
 
+        // Kaydet
         User savedUser = userRepository.save(user);
+
+        // Response DTO'ya dönüştür
         return UserResponseDTO.fromUser(savedUser);
     }
 
@@ -94,7 +105,8 @@ public class UserServiceImpl implements UserService {
         // Phone değiştirilirse kontrol et
         if (!existingUser.getPhone().equals(user.getPhone()) &&
                 userRepository.findByPhone(user.getPhone()).isPresent()) {
-            throw new BaseException(new ErrorMessage(StatusCodeEnum.BAD_REQUEST, "Bu telefon numarası zaten kullanılıyor."));
+            throw new BaseException(
+                    new ErrorMessage(StatusCodeEnum.BAD_REQUEST, "Bu telefon numarası zaten kullanılıyor."));
         }
 
         existingUser.setName(user.getName());

@@ -1,5 +1,6 @@
 package com.example.sempati.service;
 
+import com.example.sempati.dto.UserRegisterRequestDTO;
 import com.example.sempati.dto.UserResponseDTO;
 import com.example.sempati.model.User;
 
@@ -8,19 +9,21 @@ import java.util.List;
 public interface UserService {
 
     /**
-     * Yeni kullanıcı kaydı oluşturur
+     * Yeni kullanıcı kaydı oluşturur (DTO ile)
+     * NOT: Bu metod artık AuthService tarafından kullanılıyor
      *
-     * @param user Kayıt olacak kullanıcı bilgileri
+     * @param request Kayıt DTO'su
      * @return Kayıt olan kullanıcının DTO'su
      */
-    UserResponseDTO registerUser(User user);
+    UserResponseDTO registerUser(UserRegisterRequestDTO request);
 
     /**
      * Email ve şifre ile kullanıcı girişi yapar
+     * NOT: Bu metod artık AuthService tarafından kullanılıyor
      *
      * @param email    Kullanıcı email'i
      * @param password Kullanıcı şifresi
-     * @return Giriş yapan kullanıcı bilgileri
+     * @return Giriş yapan kullanıcı entity'si
      */
     User loginUser(String email, String password);
 
